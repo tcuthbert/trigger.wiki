@@ -11,7 +11,7 @@ Update yum cache so it knows to use epel rpms
 
     yum update
 
-Install everything you need to install trigger
+Install everything you need to install Trigger
 
     yum -y install libxml2-devel libxml++-devel python-devel python-setuptools python-simpleparse python-twisted python-pip redis automake gcc
 
@@ -24,7 +24,7 @@ Use pip to install trigger
 
     pip install trigger
 
-Build config directory and populate with something (pip copies trigger files into /tmp/pip-build-root/trigger/)
+Build config directory and populate with something (pip copies trigger files into `/tmp/pip-build-root/trigger/`)
 
     mkdir -p /etc/trigger
     cp /tmp/pip-build-root/trigger/conf/netdevices.xml /etc/trigger/netdevices.xml
@@ -34,7 +34,8 @@ Build config directory and populate with something (pip copies trigger files int
     cp /tmp/pip-build-root/trigger/tests/data/tackf /etc/trigger/.tackf
 
 Create a few dirs that you may need
+
     mkdir -p /data/firewalls
     mkdir -p /data/tftproot
 
-Now you need to edit your /etc/trigger/settings.py and set your DB type and details run init_task_db to populate your DB with the basic tables that you'll need.
+Now you need to edit your `/etc/trigger/settings.py` and set your DB type and details run `init_task_db` to populate your DB with the basic tables that you'll need.
