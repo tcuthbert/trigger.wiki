@@ -37,10 +37,14 @@ Commando
 When a command returns no result, the next command may be popped and not sent
 https://github.com/trigger/trigger/issues/210
 
+**DONE** Commando adapters breaks when a `LoginFailure` happens		
+https://github.com/trigger/trigger/issues/84		
+
+
 Authentication & Credentials
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Tacacsrc should exit gracefully when it can't read the .tacacsrc 
+**DONE** Tacacsrc should exit gracefully when it can't read the .tacacsrc 
 https://github.com/trigger/trigger/issues/78
 
 run_cmds
