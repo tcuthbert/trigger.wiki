@@ -73,10 +73,10 @@ Documentation
 Document Commando usage, examples, tutorial, etc...
 https://github.com/trigger/trigger/issues/176
 
-Document usage examples of gnng
+Document usage examples of gnng CLI utility
 https://github.com/trigger/trigger/issues/190
 
-Document usage examples of load_acl
+Document usage examples of load_acl CLI utility
 https://github.com/trigger/trigger/issues/191
 
 Document bounce.py (it's not mentioned)
