@@ -73,22 +73,22 @@ Documentation
 Document Commando usage, examples, tutorial, etc
 https://github.com/trigger/trigger/issues/176
 
-Document usage of gnng
+Document usage of gnng 
 https://github.com/trigger/trigger/issues/190
 
-Document load_acl
+Document load_acl 
 https://github.com/trigger/trigger/issues/191
 
-Document bounce.py (it's not mentioned)
+Document bounce.py (it's not mentioned) 
 https://github.com/trigger/trigger/issues/174
 
-Document .tackf (it's not mentioned)
+Document .tackf (it's not mentioned) 
 https://github.com/trigger/trigger/issues/175
 
 Cisco ASA support is not documented 
 https://github.com/trigger/trigger/issues/211
 
-Make Trigger libraries pep8-compliant
+Make Trigger libraries pep8-compliant 
 https://github.com/trigger/trigger/issues/212
 
 Enhancements
