@@ -64,7 +64,7 @@ gong
 Add flags to `bin/gong` to force telnet or ssh connection
 https://github.com/trigger/trigger/issues/36
 
-Add SSH support for OOB
+Add SSH support for OOB in gong CLI utility
 https://github.com/trigger/trigger/issues/196
 
 Documentation
@@ -103,13 +103,13 @@ https://github.com/trigger/trigger/issues/173
 Commando
 ~~~~~~~~
 
-Allow login timeout to be variable
+Allow Commando login timeout to be variable option
 https://github.com/trigger/trigger/issues/207
 
 Migrate device support to a driver-based plugin model
 https://github.com/trigger/trigger/issues/178
 
-Automated prompt answering
+Implement automated prompt answering in Commando
 https://github.com/trigger/trigger/issues/91
 
 Credentials and Authentication
