@@ -26,7 +26,7 @@ Here is a list of the top-priority things we're looking to work on!
 
 .. contents::
     :local:
-    :depth: 3
+    :depth: 2
 
 Bugs
 ====
@@ -70,25 +70,25 @@ https://github.com/trigger/trigger/issues/196
 Documentation
 =============
 
-Document Commando usage, examples, tutorial, etc
+Document Commando usage, examples, tutorial, etc...
 https://github.com/trigger/trigger/issues/176
 
-Document usage of gnng 
+Document usage examples of gnng
 https://github.com/trigger/trigger/issues/190
 
-Document load_acl 
+Document usage examples of load_acl
 https://github.com/trigger/trigger/issues/191
 
-Document bounce.py (it's not mentioned) 
+Document bounce.py (it's not mentioned)
 https://github.com/trigger/trigger/issues/174
 
-Document .tackf (it's not mentioned) 
+Document TACACSRC .tackf (it's not mentioned)
 https://github.com/trigger/trigger/issues/175
 
-Cisco ASA support is not documented 
+Document support for the Cisco ASA platform
 https://github.com/trigger/trigger/issues/211
 
-Make Trigger libraries pep8-compliant 
+Make Trigger libraries flake8, pep8-compliant
 https://github.com/trigger/trigger/issues/212
 
 Enhancements
