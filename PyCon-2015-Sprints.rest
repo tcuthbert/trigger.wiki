@@ -53,7 +53,7 @@ run_cmds
 Run_cmds crashes with ReactorNotRestartable when running from device path (-p)
 https://github.com/trigger/trigger/issues/152
 
-run_cmds shouldn't hide error messages (such as command timeouts)
+**DONE** run_cmds shouldn't hide error messages (such as command timeouts)
 https://github.com/trigger/trigger/issues/177
 
 Unable to send multiple commands with run_cmds 
