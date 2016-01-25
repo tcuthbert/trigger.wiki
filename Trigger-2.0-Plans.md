@@ -63,6 +63,3 @@ There are some backlogged items that need to be seen to, these are fairly minor 
  - Stop hard coding telnet access for backup, issue #197
  - Command responses should actually be a list of tuples rather than a dictionary of commands and responses, this is a big change, will be done with a variable or in 2.0 depending on scope of 2.0 changes
   - potentially do deprecation warnings like jango
-
-Cool Stuff
- `- N1 by byls mail client where is this codey?
