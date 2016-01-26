@@ -1,0 +1,79 @@
+# Goal
+
+This is the draft roadmap for top priority features for Trigger 2.0
+
+# Background.
+
+This list of to-do items and plans came from a few meetings between @jathanism, @coxely and @johnfzc at SCaLE 14x. If you're interested in helping please drop by #trigger on Freenode and let us know!
+
+# High Level Objectives
+ - Determine if we should stick with Twisted or switch to asyncio/trollius
+ - We want to move Trigger to a driver-based model; potentially utilizing Napalm or Netmiko (Issue: https://github.com/trigger/trigger/issues/178)
+ - Python 3 support; possibly dropping python 2 (Issue: https://github.com/trigger/trigger/issues/237)
+ - We want to hide more of the internals and focus on streamlining the developer API
+ - We want to increase user accessibility (improving the docs w/ recipes, guides)
+ - OpenWRT Support (Issue: https://github.com/trigger/trigger/issues/85)
+ - Automated Testing and CI of network device support "somehow" (Issue: https://github.com/trigger/trigger/issues/161)
+
+# Performance Benchmarking
+
+Prior to implementing any new features, we should do a performance analysis of various event-driven I/O implementations.
+
+The goal is to determine if we want to stick with Twisted or move to asyncio, and also to validate Napalm and/or Netmiko as drivers for device connections are feasible solutions to. As a baseline we'll perform tests of:
+
+ - Base test of `show ver` and `show running-config`
+ - A few hundred devices with variable latency (dsl/cellular, IOS devices)
+ - A few hundred devices in a Low Latency Environment (gig/10 G ethernet)
+
+Options under consideration are:
+
+ - Current Stock Trigger
+ - Twisted + Napalm/Netmiko
+ - Asyncio + Napalm/Netmiko
+ - Replace Twisted w/ Asyncio
+ - Iplementation of [Crochet](https://crochet.readthedocs.org/en/latest/) to run the Twisted reactor in its own background thread (Test if we stick with Trigger + Twisted)
+
+## Profiling
+
+We may want to use https://github.com/rkern/line_profiler to compare different options however this tool has an extremely substantial impact on python performance and it will deeply affect test performance, it helps to understand where you are spending time but I've seen 10 times slower execution if not longer when it's in use.
+
+# Top Priorities
+
+## Connection Persistance / On Device Event Loop
+
+Currently utils like johnfzc's normalisation functionality are blocking, all devices must return before you can parse results and initiate subsequent actions, we want to change this so that responses and be parsed and acted upon immediately.
+
+ - Connection to the device is persisted until closed, or until it times out
+ - otherwise when new commands are provided for the device they will be executed
+ - processing responses as they are returned
+
+## Connection Timeout Issues
+
+johnfzc has had issues with timeouts that seem to occur when connecting to more than ten devices at once, they may have been caused by old bad techniques like deferred processing
+
+ - Seem to have more timeouts when connecting to larger numbers of devices simultaneously
+ - johnfzc will test the connection timeout bug on current code to confirm how timeouts are impacted, increasing 
+ - Issue #207 - add details
+
+## Unused / Underdocumented Features
+
+There are a number of unused or poorly documented trigger features, we need to clean them up or remove them.
+
+ - ACLs - Split out and removed
+ - load_acl can be run from cron, can do periodic executions
+ - 	Change Management Windows / Bounce Windows - need to be kept, better docked and explained
+ - "Trigger" umbrella CLI util w/ sub-commmands 
+  - (e.g. "trigger init" to setup a new env
+  - "trigger go" to connect to a device (replaces "gong") (maybot not two commands for this one, we'll see)
+ - remove unused code elements
+
+## Backlog
+
+There are some backlogged items that need to be seen to, these are fairly minor and may not depend on 2.0
+
+ - Ubuntu Quick Start Guide - johnfzc
+ - Replace hard-dcoded telnet connection for `gong --oob`, (Issue: https://github.com/trigger/trigger/issues/197)
+ - Commando results should actually be a list of 2-tuples rather than a dictionary of commands and responses
+   - This is backwards-incompatible to Trigger 1.x apps
+   - Will be done with a flag (default to `False`) or in 2.0 depending on scope of 2.0 changes.
+ - Consider implementation of 2-release deprecation schedule similar to how Django does it (See: [Django deprecation policy](https://docs.djangoproject.com/en/1.9/internals/release-process/#deprecation-policy))
