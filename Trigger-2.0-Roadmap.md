@@ -19,7 +19,9 @@ This list of to-do items and plans came from a few meetings between @jathanism, 
 
 Prior to implementing any new features, we should do a performance analysis of various event-driven I/O implementations.
 
-The goal is to determine if we want to stick with Twisted or move to asyncio, and also to validate Napalm and/or Netmiko as drivers for device connections are feasible solutions to. As a baseline we'll perform tests of:
+The goal is to determine if we want to stick with Twisted or move to asyncio, and also to validate Napalm and/or Netmiko as drivers for device connections are feasible solutions to eliminate duplication of efforts.
+
+As a baseline we'll perform tests of:
 
  - Base test of `show ver` and `show running-config`
  - A few hundred devices with variable latency (dsl/cellular, IOS devices)
