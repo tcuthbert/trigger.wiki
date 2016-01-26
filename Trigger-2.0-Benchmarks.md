@@ -7,6 +7,7 @@
 ```python
 #!/usr/bin/env python
 
+import collections
 import random
 import time
 
@@ -42,12 +43,27 @@ if __name__ == '__main__':
     elapsed_time = end_time - start_time
 
     print 'Elapsed time: %s sec' % elapsed_time
+
+    errors = collections.defaultdict(list)
+    for device, err in bencher.errors.iteritems():
+        msg = err.type
+        errors[msg].append(device)
+
+    print "Error stats:"
+    for typ, errs in errors.items():
+        print typ, len(errs)
+
 ```
 
 Results:
 
 ```python
 Elapsed time: 1296.82537889 sec
+
+Error stats:
+<class 'twisted.internet.error.TimeoutError'> 5
+<class 'trigger.exceptions.CommandTimeout'> 43
+<class 'twisted.internet.error.ConnectionRefusedError'> 230
 
 In [1]: 1296.82537889/60
 Out[1]: 21.61375631483333
