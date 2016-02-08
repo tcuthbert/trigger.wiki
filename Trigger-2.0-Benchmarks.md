@@ -53,7 +53,7 @@ In [1]: len(devices)
 Out[1]: 119
 ```
 
-## Trigger + NAPALM
+## Twisted + NAPALM
 
 ### Code
 
@@ -131,6 +131,91 @@ if __name__ == '__main__':
 
 ```python
 Elapsed time: 56.624797 sec
+
+In [1]: len(devices)
+Out[1]: 119
+
+In [2]: len(results)
+Out[2]: 119
+```
+
+## Asyncio + NAPALM
+
+### Code
+
+```python
+#!/usr/bin/env python
+
+"""
+Simple test of using Trigger + asyncio + NAPALM
+"""
+
+import time
+import trollius as asyncio
+from trollius import From, Return
+from trigger.netdevices import NetDevices
+
+
+NUM_JOBS = 40
+
+nd = NetDevices()
+
+
+@asyncio.coroutine
+def execute_napalm(device, command, results, sem):
+    """Execute a command on a device using Naplam."""
+    with (yield From(sem)):
+
+        loop = asyncio.get_event_loop()
+
+        print '[%s] Open.' % device
+        yield From(loop.run_in_executor(None, device.open))
+
+        future = loop.run_in_executor(None, device.run_command, command)
+        result = yield From(future)
+
+        yield From(loop.run_in_executor(None, device.close))
+        print '[%s] Close.' % device
+
+    results[device.nodeName] = result
+
+
+def main(devices, command):
+    """Do stuff and return results."""
+    start_time = time.time()
+    loop = asyncio.get_event_loop()
+    tasks = []
+    results = {}
+    sem = asyncio.Semaphore(NUM_JOBS)
+
+    for device in devices:
+        print 'Adding to pool: %s' % device
+        task = asyncio.ensure_future(
+            execute_napalm(device, command, results, sem)
+        )
+        tasks.append(task)
+
+    try:
+        loop.run_until_complete(asyncio.wait(tasks))
+    finally:
+        loop.close()
+        end_time = time.time()
+        print 'Elapsed time: %f sec' % (end_time - start_time)
+
+    return results
+
+
+if __name__ == '__main__':
+    devices = nd.match(model='3172TQ', site='sjc')
+    # devices = devices[:10]
+
+    results = main(devices, 'show version')
+```
+
+### Results
+
+```python
+Elapsed time: 286.458019 sec
 
 In [1]: len(devices)
 Out[1]: 119
