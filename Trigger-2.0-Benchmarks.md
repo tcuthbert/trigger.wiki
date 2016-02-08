@@ -1,5 +1,3 @@
-[[toc]]
-
 # Performance Benchmarking Results
 
 ## Trigger Core (1.5.5)
