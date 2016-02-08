@@ -150,15 +150,31 @@ Out[2]: 119
 Simple test of using Trigger + asyncio + NAPALM
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import time
 import trollius as asyncio
 from trollius import From, Return
 from trigger.netdevices import NetDevices
 
 
+__version = '0.2'
+
+
 NUM_JOBS = 40
 
 nd = NetDevices()
+
+
+def run_command(device, command):
+    print '[%s] Open.' % device
+    device.open()
+
+    result = device.run_command(command)
+
+    device.close()
+    print '[%s] Close.' % device
+
+    return result
 
 
 @asyncio.coroutine
@@ -167,15 +183,8 @@ def execute_napalm(device, command, results, sem):
     with (yield From(sem)):
 
         loop = asyncio.get_event_loop()
-
-        print '[%s] Open.' % device
-        yield From(loop.run_in_executor(None, device.open))
-
-        future = loop.run_in_executor(None, device.run_command, command)
+        future = loop.run_in_executor(None, run_command, device, command)
         result = yield From(future)
-
-        yield From(loop.run_in_executor(None, device.close))
-        print '[%s] Close.' % device
 
     results[device.nodeName] = result
 
@@ -184,6 +193,7 @@ def main(devices, command):
     """Do stuff and return results."""
     start_time = time.time()
     loop = asyncio.get_event_loop()
+    loop.set_default_executor(ThreadPoolExecutor(NUM_JOBS))
     tasks = []
     results = {}
     sem = asyncio.Semaphore(NUM_JOBS)
@@ -207,7 +217,6 @@ def main(devices, command):
 
 if __name__ == '__main__':
     devices = nd.match(model='3172TQ', site='sjc')
-    # devices = devices[:10]
 
     results = main(devices, 'show version')
 ```
@@ -215,7 +224,7 @@ if __name__ == '__main__':
 ### Results
 
 ```python
-Elapsed time: 286.458019 sec
+Elapsed time: 38.948174 sec
 
 In [1]: len(devices)
 Out[1]: 119
