@@ -14,6 +14,7 @@ This list of to-do items and plans came from a few meetings between @jathanism, 
  - We want to increase user accessibility (improving the docs w/ recipes, guides)
  - OpenWRT Support (Issue: https://github.com/trigger/trigger/issues/85)
  - Automated Testing and CI of network device support "somehow" (Issue: https://github.com/trigger/trigger/issues/161)
+ - Support for different environments for devices, managing different credentials per device (Issue: https://github.com/trigger/trigger/issues/188)
 
 # Performance Benchmarking
 
