@@ -40,6 +40,8 @@ Focus on prototyping pluggable driver layer, moving to/parse stuff from Commando
 - NAPALM as driver layer
 - Collect interface information from 2 platforms (Juniper, Cisco IOS, IOS-XE)
 
+![](https://www.lucidchart.com/publicSegments/view/d6cb124a-2dff-474a-889f-5fc8e14b6f3d/image.png)
+
 # Performance Benchmarking
 
 Prior to implementing any new features, we should do a performance analysis of various event-driven I/O implementations.
