@@ -7,14 +7,38 @@ This is the draft roadmap for top priority features for Trigger 2.0
 This list of to-do items and plans came from a few meetings between @jathanism, @coxely and @johnfzc at SCaLE 14x. If you're interested in helping please drop by #trigger on Freenode and let us know!
 
 # High Level Objectives
- - Determine if we should stick with Twisted or switch to asyncio/trollius
+
  - We want to move Trigger to a driver-based model; potentially utilizing Napalm or Netmiko (Issue: https://github.com/trigger/trigger/issues/178)
- - Python 3 support; possibly dropping python 2 (Issue: https://github.com/trigger/trigger/issues/237)
+  
+   - Prototype modular driver system (e.g. SNMP, SSH)
+   - Binding the upstream layer, and registering as properties/methods
+   - Move .to_, .from_ methods out of Commando to NetDevice objects
+   - Maintaining persistent connections (explicit open/close)
+   - Action on return ASAP, not waiting for all results
+
+     - e.g. state of another device could affect another
+     - register events/handlers on devices to other devices
+
+ - Determine if we should stick with Twisted or switch to asyncio/trollius
+
  - We want to hide more of the internals and focus on streamlining the developer API
+
  - We want to increase user accessibility (improving the docs w/ recipes, guides)
+
  - OpenWRT Support (Issue: https://github.com/trigger/trigger/issues/85)
+
  - Automated Testing and CI of network device support "somehow" (Issue: https://github.com/trigger/trigger/issues/161)
- - Support for different environments for devices, managing different credentials per device (Issue: https://github.com/trigger/trigger/issues/188)
+ 
+- Support for different environments for devices, managing different credentials per device (Issue: https://github.com/trigger/trigger/issues/188)
+
+ - Python 3 support; possibly dropping python 2 (Issue: https://github.com/trigger/trigger/issues/237)
+
+## Feb 2016 Prototype
+
+Focus on prototyping pluggable driver layer, moving to/parse stuff from Commando into NetDevice objects.
+
+- NAPALM as driver layer
+- Collect interface information from 2 platforms (Juniper, Cisco IOS, IOS-XE)
 
 # Performance Benchmarking
 
