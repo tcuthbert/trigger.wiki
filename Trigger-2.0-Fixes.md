@@ -8,6 +8,7 @@ Things that will need to be fixed, or documented. We will cut issues for all of 
 
 # Documentation
 
+- Documentation is all out of order on the main page. It should be ordered in a way that flows more naturally and highlights the "ready out of the box" ability of Trigger.
 - None of the ACL stuff is documented. When spun out, it should also be documented.
 - In `trigger.contrib.commando.plugins.config_device`: `settings.TFTP_HOST` is not documented.
 - XMLRPC service at `trigger.contrib.xmlrpc.server` is not documented at all
