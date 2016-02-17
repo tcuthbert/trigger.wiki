@@ -13,3 +13,6 @@ Things that will need to be fixed, or documented. We will cut issues for all of 
 - In `trigger.contrib.commando.plugins.config_device`: `settings.TFTP_HOST` is not documented.
 - XMLRPC service at `trigger.contrib.xmlrpc.server` is not documented at all
 - XMLRPC Commando plugins at `trigger.contrib.commando.plugins` are not usefully documented. (There is this http://trigger.readthedocs.org/en/latest/usage/plugins.html but it lacks context or examples)
+- Notifications at `trigger.utils.notifications` are not documented.
+- CM ticket hook is not documented.
+- On-call lookup hook is not documented.
