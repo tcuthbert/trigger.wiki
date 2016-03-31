@@ -90,6 +90,7 @@ johnfzc has had issues with timeouts that seem to occur when connecting to more 
 
 There are a number of unused or poorly documented trigger features, we need to clean them up or remove them.
 
+ - Get rid of all `__foo__` attributions at the top of *every single file*.
  - ACLs - Split out and removed
  - load_acl can be run from cron, can do periodic executions
  - 	Change Management Windows / Bounce Windows - need to be kept, better docked and explained
