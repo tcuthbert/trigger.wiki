@@ -99,6 +99,28 @@ There are a number of unused or poorly documented trigger features, we need to c
   - "trigger go" to connect to a device (replaces "gong") (maybot not two commands for this one, we'll see)
  - remove unused code elements
 
+### Trigger umbrella command
+
+We're planning the Trigger umbrella command for the 1.6 release. This will take the opportunity to start renaming and having a little fun with metaphors for the various types of operations that the Trigger CLI suite can perform from the command-line.
+
+Metaphors:
+
+- "get" -> "recon"
+- "set" -> "load"
+- "run" -> "fire"
+- "connect" -> "bang"
+- "check" -> "??" (We need a metaphor for this one maybe?)
+
+The following CLI utilities will be mapped to new command actions:
+
+- `gong` -> `trigger bang <device>`
+- `gnng` -> `trigger recon nets ...`
+- `run_cmds` -> `trigger fire ...`
+- `load_acl` -> `trigger load acl ...`
+- `load_config` -> `trigger load config ...`
+- `check_access` -> `trigger check acl ...`
+- `check_syntax` -> `trigger check syntax ...`
+
 ## Backlog
 
 There are some backlogged items that need to be seen to, these are fairly minor and may not depend on 2.0
