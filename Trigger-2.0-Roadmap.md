@@ -72,11 +72,24 @@ We may want to use https://github.com/rkern/line_profiler to compare different o
 
 ## Connection Persistance / On Device Event Loop
 
-Currently utils like johnfzc's normalisation functionality are blocking, all devices must return before you can parse results and initiate subsequent actions, we want to change this so that responses and be parsed and acted upon immediately.
+### Synopsis
+
+Currently utils like johnfzc's normalisation functionality are blocking, all devices must return before you can parse results and initiate subsequent actions, users want to the ability to act upon responses and parse them immediately.
+
+### Requirements
 
  - Connection to the device is persisted until closed, or until it times out
  - otherwise when new commands are provided for the device they will be executed
  - processing responses as they are returned
+ - multi-channel coroutines ie pub/sub
+ - Complete support of all existing vendors
+ - Simple user facing API for interacting with NetDevice object
+ - Easy to extend
+
+### Architecture
+
+#### Diagram of User Interaction
+![](http://i.imgur.com/K6SNoJU.png)
 
 ## Connection Timeout Issues
 
